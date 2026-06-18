@@ -157,6 +157,12 @@ class Music(commands.Cog):
         if player.current:
             await ctx.send(f"➕ เพิ่มเพลง **{source.title}** เข้าคิวเรียบร้อย!")
 
+    @play.error
+    async def play_error(self, ctx, error):
+        if isinstance(error, commands.MissingRequiredArgument):
+            await ctx.send("❌ กรุณาใส่ชื่อเพลงหรือลิงก์ YouTube ด้วยนะคราบบ! เช่น `!play ชื่อเพลง` หรือ `!play <ลิงก์ YouTube>`")
+
+
     @commands.command(name='pause')
     async def pause(self, ctx):
         """หยุดเพลงชั่วคราว"""
